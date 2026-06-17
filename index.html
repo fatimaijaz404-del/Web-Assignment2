@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinkNest | Pastel Accessories &amp; Journal</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%99%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Prevent a flash of the wrong theme before theme.js loads -->
+    <script>
+        if (localStorage.getItem('pinknest-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {"50":"#fdf2f8","100":"#fce7f3","200":"#fbcfe8","300":"#f9a8d4","400":"#f472b6","500":"#ec4899","600":"#db2777","700":"#be185d","800":"#9d174d","900":"#831843","950":"#500724"}
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-page="home" class="bg-pink-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300">
+
+    <header id="site-navbar"></header>
+
+    <!-- Hero -->
+    <section class="bg-white dark:bg-gray-900 pt-24 pb-12 transition-colors duration-300">
+        <div class="grid max-w-screen-xl px-4 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
+            <div class="mr-auto place-self-center lg:col-span-7">
+                <p class="text-pink-500 dark:text-pink-300 font-semibold mb-2 tracking-wide uppercase text-sm">Handmade &middot; Pastel &middot; Small-batch</p>
+                <h1 class="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-tight md:text-5xl xl:text-6xl text-pink-700 dark:text-pink-300 font-display">Tiny pastel treasures for soft, slow days</h1>
+                <p class="max-w-2xl mb-6 font-light text-gray-500 dark:text-gray-400 lg:mb-8 md:text-lg lg:text-xl">PinkNest is a tiny home studio making hand-sewn totes, charm jewellery and cosy hoodies &mdash; plus a weekly journal full of style tips and behind-the-scenes stories.</p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#featured" class="text-white bg-pink-600 hover:bg-pink-700 font-medium rounded-lg text-sm px-5 py-2.5">Shop Bestsellers</a>
+                    <a href="blog.html" class="text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-gray-700 hover:bg-pink-50 dark:hover:bg-gray-800 font-medium rounded-lg text-sm px-5 py-2.5">Read the Journal</a>
+                </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center mt-10 lg:mt-0">
+                <div class="flex flex-col items-center justify-center p-6 bg-pink-50 dark:bg-gray-800 rounded-3xl border-2 border-pink-200 dark:border-gray-700 shadow-inner transition-colors duration-300">
+                    <h2 class="text-pink-600 dark:text-pink-300 font-bold mb-4 text-center font-display">Meet Inky</h2>
+                    <img src="https://placehold.co/280x280/f9a8d4/500724?text=%F0%9F%90%99" alt="Inky the pink octopus mascot"
+                         class="w-64 h-64 object-cover rounded-2xl border-4 border-pink-400 dark:border-pink-600 shadow-lg hover:scale-105 transition-transform duration-300">
+                    <p class="mt-4 text-pink-500 dark:text-pink-300 font-medium text-center">Our resident octopus &amp; chief quality-checker</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured products -->
+    <section id="featured" class="max-w-screen-xl mx-auto px-4 py-14">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <p class="text-pink-500 dark:text-pink-300 font-semibold uppercase text-sm tracking-wide">Bestsellers</p>
+                <h2 class="text-3xl font-bold text-pink-700 dark:text-pink-300 font-display">Loved by our nest</h2>
+            </div>
+            <a href="blog.html" class="hidden sm:inline text-sm font-medium text-pink-600 dark:text-pink-300 hover:underline">See the latest journal posts &rarr;</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-pink-100 dark:border-gray-700 overflow-hidden transition-colors duration-300">
+                <img src="https://placehold.co/400x300/fbcfe8/831843?text=Bloom+Tote" alt="Bloom Tote bag" class="w-full h-44 object-cover">
+                <div class="p-4">
+                    <h3 class="font-semibold text-pink-800 dark:text-pink-200 font-display">Bloom Tote Bag</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Hand-embroidered cherry blossom tote</p>
+                    <p class="mt-2 font-bold text-pink-600 dark:text-pink-300">Rs. 2,400</p>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-pink-100 dark:border-gray-700 overflow-hidden transition-colors duration-300">
+                <img src="https://placehold.co/400x300/f9a8d4/500724?text=Octo+Charm" alt="Octo charm bracelet" class="w-full h-44 object-cover">
+                <div class="p-4">
+                    <h3 class="font-semibold text-pink-800 dark:text-pink-200 font-display">Octo Charm Bracelet</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Gold-plated chain with octopus charm</p>
+                    <p class="mt-2 font-bold text-pink-600 dark:text-pink-300">Rs. 1,200</p>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-pink-100 dark:border-gray-700 overflow-hidden transition-colors duration-300">
+                <img src="https://placehold.co/400x300/db2777/fdf2f8?text=Cloud+Hoodie" alt="Cloud pink hoodie" class="w-full h-44 object-cover">
+                <div class="p-4">
+                    <h3 class="font-semibold text-pink-800 dark:text-pink-200 font-display">Cloud Pink Hoodie</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Brushed cotton with embroidered Inky</p>
+                    <p class="mt-2 font-bold text-pink-600 dark:text-pink-300">Rs. 4,900</p>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-pink-100 dark:border-gray-700 overflow-hidden transition-colors duration-300">
+                <img src="https://placehold.co/400x300/f472b6/500724?text=Inky+Plushie" alt="Inky plushie" class="w-full h-44 object-cover">
+                <div class="p-4">
+                    <h3 class="font-semibold text-pink-800 dark:text-pink-200 font-display">Inky Mini Plushie</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Soft, squishy desk-sized companion</p>
+                    <p class="mt-2 font-bold text-pink-600 dark:text-pink-300">Rs. 1,800</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journal CTA -->
+    <section class="bg-white dark:bg-gray-900 transition-colors duration-300">
+        <div class="max-w-screen-xl mx-auto px-4 py-14 text-center">
+            <h2 class="text-2xl font-bold text-pink-700 dark:text-pink-300 font-display mb-2">From the Journal</h2>
+            <p class="text-gray-500 dark:text-gray-400 max-w-xl mx-auto mb-6">Style tips, new arrivals, DIY crafts and behind-the-scenes stories &mdash; searchable, sortable, all in one cosy corner.</p>
+            <a href="blog.html" class="inline-block text-white bg-pink-600 hover:bg-pink-700 font-medium rounded-lg text-sm px-6 py-3">Visit the Journal</a>
+        </div>
+    </section>
+
+    <footer id="site-footer"></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script type="module" src="src/utils/theme.js"></script>
+    <script type="module" src="src/components/layout.js"></script>
+</body>
+</html>

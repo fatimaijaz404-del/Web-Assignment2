@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | PinkNest</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%99%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        if (localStorage.getItem('pinknest-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {"50":"#fdf2f8","100":"#fce7f3","200":"#fbcfe8","300":"#f9a8d4","400":"#f472b6","500":"#ec4899","600":"#db2777","700":"#be185d","800":"#9d174d","900":"#831843","950":"#500724"}
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-page="signup" class="bg-pink-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300">
+
+    <header id="site-navbar"></header>
+
+    <section class="pt-28 pb-16 px-4 flex items-center justify-center min-h-[70vh]">
+        <div class="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-pink-100 dark:border-gray-700 p-8 transition-colors duration-300">
+            <div class="text-center mb-6">
+                <div class="text-4xl mb-2">🐙</div>
+                <h1 class="text-2xl font-extrabold text-pink-700 dark:text-pink-300 font-display">Join the nest</h1>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Create an account for faster checkout &amp; order tracking</p>
+            </div>
+
+            <form class="space-y-4" onsubmit="event.preventDefault(); document.getElementById('signup-success').classList.remove('hidden'); this.reset();">
+                <div>
+                    <label for="signup-name" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Full Name</label>
+                    <input type="text" id="signup-name" name="name" required placeholder="Your name"
+                        class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <div>
+                    <label for="signup-email" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Email</label>
+                    <input type="email" id="signup-email" name="email" required placeholder="you@example.com"
+                        class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <div>
+                    <label for="signup-password" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Password</label>
+                    <input type="password" id="signup-password" name="password" required placeholder="At least 8 characters"
+                        class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <label class="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
+                    <input type="checkbox" required class="mt-1 rounded border-pink-300 text-pink-600 focus:ring-pink-400">
+                    I agree to the Terms &amp; Privacy Policy
+                </label>
+                <button type="submit" class="w-full text-white bg-pink-600 hover:bg-pink-700 font-medium rounded-lg text-sm px-5 py-2.5">Create Account</button>
+                <p id="signup-success" class="hidden text-sm text-green-600 dark:text-green-400 text-center">Account created! (demo only)</p>
+            </form>
+
+            <p class="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
+                Already have an account?
+                <a href="signin.html" class="text-pink-600 dark:text-pink-300 font-medium hover:underline">Sign in</a>
+            </p>
+        </div>
+    </section>
+
+    <footer id="site-footer"></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script type="module" src="src/utils/theme.js"></script>
+    <script type="module" src="src/components/layout.js"></script>
+</body>
+</html>

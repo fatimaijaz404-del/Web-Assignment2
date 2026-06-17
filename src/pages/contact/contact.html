@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | PinkNest</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%99%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        if (localStorage.getItem('pinknest-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {"50":"#fdf2f8","100":"#fce7f3","200":"#fbcfe8","300":"#f9a8d4","400":"#f472b6","500":"#ec4899","600":"#db2777","700":"#be185d","800":"#9d174d","900":"#831843","950":"#500724"}
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-page="contact" class="bg-pink-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300">
+
+    <header id="site-navbar"></header>
+
+    <section class="pt-28 pb-14 max-w-screen-xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-pink-500 dark:text-pink-300 font-semibold uppercase text-sm tracking-wide mb-2">We'd Love to Hear From You</p>
+            <h1 class="text-4xl font-extrabold text-pink-700 dark:text-pink-300 font-display mb-4">Get in Touch</h1>
+            <p class="text-gray-500 dark:text-gray-400">Questions about an order, a custom request, or just want to say hi to Inky? Send us a message below.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <form class="md:col-span-2 bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-pink-100 dark:border-gray-700 p-6 space-y-4 transition-colors duration-300" onsubmit="event.preventDefault(); document.getElementById('contact-success').classList.remove('hidden'); this.reset();">
+                <div>
+                    <label for="name" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Name</label>
+                    <input type="text" id="name" name="name" required class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <div>
+                    <label for="email" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <div>
+                    <label for="message" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Message</label>
+                    <textarea id="message" name="message" rows="5" required class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none"></textarea>
+                </div>
+                <button type="submit" class="text-white bg-pink-600 hover:bg-pink-700 font-medium rounded-lg text-sm px-5 py-2.5">Send Message</button>
+                <p id="contact-success" class="hidden text-sm text-green-600 dark:text-green-400">Thanks! We'll get back to you within 1-2 business days. 🐙</p>
+            </form>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-pink-100 dark:border-gray-700 p-6 space-y-4 text-sm transition-colors duration-300">
+                <div>
+                    <p class="font-semibold text-pink-700 dark:text-pink-300">📍 Studio</p>
+                    <p class="text-gray-500 dark:text-gray-400">Lahore, Pakistan</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-pink-700 dark:text-pink-300">✉️ Email</p>
+                    <p class="text-gray-500 dark:text-gray-400">hello@pinknest.example</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-pink-700 dark:text-pink-300">⏰ Hours</p>
+                    <p class="text-gray-500 dark:text-gray-400">Mon - Fri, 10am - 6pm</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-pink-700 dark:text-pink-300">💬 Socials</p>
+                    <p class="text-gray-500 dark:text-gray-400">@pinknest.shop</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="site-footer"></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script type="module" src="src/utils/theme.js"></script>
+    <script type="module" src="src/components/layout.js"></script>
+</body>
+</html>

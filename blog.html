@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal | PinkNest</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%99%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        if (localStorage.getItem('pinknest-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {"50":"#fdf2f8","100":"#fce7f3","200":"#fbcfe8","300":"#f9a8d4","400":"#f472b6","500":"#ec4899","600":"#db2777","700":"#be185d","800":"#9d174d","900":"#831843","950":"#500724"}
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body data-page="blog" class="bg-pink-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300">
+
+    <header id="site-navbar"></header>
+
+    <section class="pt-28 pb-4 max-w-screen-xl mx-auto px-4">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+                <p class="text-pink-500 dark:text-pink-300 font-semibold uppercase text-sm tracking-wide mb-1">Style tips &middot; news &middot; stories</p>
+                <h1 class="text-4xl font-extrabold text-pink-700 dark:text-pink-300 font-display">The PinkNest Journal</h1>
+            </div>
+            <button id="add-post-btn" type="button" class="text-white bg-pink-600 hover:bg-pink-700 font-medium rounded-lg text-sm px-5 py-2.5">+ New Post</button>
+        </div>
+
+        <!-- Stats bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="bg-white dark:bg-gray-800 rounded-xl border border-pink-100 dark:border-gray-700 p-4 text-center transition-colors duration-300">
+                <p class="text-2xl font-bold text-pink-600 dark:text-pink-300" id="stat-total-posts">0</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Total Posts</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl border border-pink-100 dark:border-gray-700 p-4 text-center transition-colors duration-300">
+                <p class="text-2xl font-bold text-pink-600 dark:text-pink-300" id="stat-total-views">0</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Total Views</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl border border-pink-100 dark:border-gray-700 p-4 text-center transition-colors duration-300">
+                <p class="text-sm font-bold text-pink-600 dark:text-pink-300 truncate" id="stat-featured-title">—</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Featured Post</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl border border-pink-100 dark:border-gray-700 p-4 text-center transition-colors duration-300">
+                <p class="text-2xl font-bold text-pink-600 dark:text-pink-300" id="stat-avg-read">0 min</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Avg. Read Time</p>
+            </div>
+        </div>
+        <p id="data-health" class="text-xs text-center text-gray-400 dark:text-gray-500 mb-6"></p>
+
+        <!-- Filters -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-pink-100 dark:border-gray-700 p-4 mb-6 transition-colors duration-300">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div class="lg:col-span-2">
+                    <label class="block mb-1 text-xs font-medium text-gray-500 dark:text-gray-400">Search by title or author</label>
+                    <input id="search-input" type="text" placeholder="Search posts..."
+                        class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <div>
+                    <label class="block mb-1 text-xs font-medium text-gray-500 dark:text-gray-400">Category</label>
+                    <select id="category-filter" class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none"></select>
+                </div>
+                <div>
+                    <label class="block mb-1 text-xs font-medium text-gray-500 dark:text-gray-400">Min. read time</label>
+                    <select id="min-read-filter" class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                        <option value="0">Any length</option>
+                        <option value="2">2+ min</option>
+                        <option value="4">4+ min</option>
+                        <option value="6">6+ min</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-1 text-xs font-medium text-gray-500 dark:text-gray-400">Sort by</label>
+                    <select id="sort-filter" class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="popular">Most viewed</option>
+                        <option value="title">Title (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex items-center justify-between mt-3">
+                <label class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                    <input id="featured-filter" type="checkbox" class="rounded border-pink-300 text-pink-600 focus:ring-pink-400">
+                    Featured only
+                </label>
+                <button id="reset-filters" type="button" class="text-xs font-medium text-pink-600 dark:text-pink-300 hover:underline">Reset filters</button>
+            </div>
+        </div>
+
+        <p id="results-count" class="text-sm text-gray-500 dark:text-gray-400 mb-4"></p>
+    </section>
+
+    <!-- Posts grid -->
+    <section class="max-w-screen-xl mx-auto px-4 pb-16">
+        <div id="posts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="empty-state" class="hidden text-center py-16">
+            <p class="text-4xl mb-2">🐙</p>
+            <p class="text-gray-500 dark:text-gray-400">No posts match these filters. Try resetting them.</p>
+        </div>
+    </section>
+
+    <footer id="site-footer"></footer>
+
+    <!-- Add / Edit Post Modal -->
+    <div id="post-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 transition-colors duration-300">
+            <h2 id="modal-title" class="text-xl font-bold text-pink-700 dark:text-pink-300 font-display mb-4">Add New Post</h2>
+            <p id="form-error" class="hidden text-sm text-rose-500 mb-3"></p>
+            <form id="post-form" class="space-y-3">
+                <div>
+                    <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Title</label>
+                    <input name="title" type="text" required class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <div>
+                    <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Author</label>
+                    <input name="author" type="text" required class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Category</label>
+                        <select name="category" class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                            <option>Style Tips</option>
+                            <option>New Arrivals</option>
+                            <option>DIY & Crafts</option>
+                            <option>Behind the Brand</option>
+                            <option>Customer Stories</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Read time (min)</label>
+                        <input name="readTime" type="number" min="1" max="30" value="3" required class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Image URL</label>
+                    <input name="image" type="text" placeholder="https://..." class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none">
+                </div>
+                <div>
+                    <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Excerpt</label>
+                    <textarea name="excerpt" rows="2" required class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">Content</label>
+                    <textarea name="content" rows="3" required class="w-full rounded-lg border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-700 px-3 py-2 text-sm focus:ring-2 focus:ring-pink-400 outline-none"></textarea>
+                </div>
+                <label class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                    <input name="featured" type="checkbox" class="rounded border-pink-300 text-pink-600 focus:ring-pink-400">
+                    Mark as featured
+                </label>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" id="cancel-modal" class="flex-1 border border-pink-200 dark:border-gray-600 text-pink-700 dark:text-pink-200 rounded-lg text-sm px-4 py-2 hover:bg-pink-50 dark:hover:bg-gray-700">Cancel</button>
+                    <button type="submit" class="flex-1 text-white bg-pink-600 hover:bg-pink-700 font-medium rounded-lg text-sm px-4 py-2">Save Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 transition-colors duration-300">
+            <h2 class="text-xl font-bold text-pink-700 dark:text-pink-300 font-display mb-4">Post Details</h2>
+            <div id="details-body"></div>
+            <button id="close-details" type="button" class="mt-4 w-full border border-pink-200 dark:border-gray-600 text-pink-700 dark:text-pink-200 rounded-lg text-sm px-4 py-2 hover:bg-pink-50 dark:hover:bg-gray-700">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script type="module" src="src/utils/theme.js"></script>
+    <script type="module" src="src/components/layout.js"></script>
+    <script type="module" src="src/pages/blog/blog.js"></script>
+</body>
+</html>
